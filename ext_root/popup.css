@@ -1,0 +1,201 @@
+/* Sets the popup colors and the bright accent used for emphasis. */
+:root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --accent: #39ff14;
+    --toggle-off: #6b6b6b;
+}
+
+/* Sets the popup size and removes the space outside its border. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 300px;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 14px "Segoe UI", Arial, sans-serif;
+}
+
+/* Frames the popup with a neon-green border. */
+.panel {
+    display: flex;
+    width: 300px;
+    min-height: 210px;
+    flex-direction: column;
+    padding: 12px 16px;
+    border: 2px solid var(--accent);
+    background: var(--background);
+}
+
+/* Keeps the sliding switch at the top of the popup. */
+.toggle-row {
+    display: flex;
+    min-height: 30px;
+    justify-content: flex-end;
+}
+
+.toggle {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    padding: 3px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--toggle-off);
+    cursor: pointer;
+}
+
+/* Highlights the switch track green while scoring is enabled. */
+.toggle[aria-checked="true"] {
+    background: var(--accent);
+}
+
+.toggle-thumb {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--background);
+    transition: transform 180ms ease;
+}
+
+.toggle[aria-checked="true"] .toggle-thumb {
+    transform: translateX(24px);
+}
+
+.toggle:disabled {
+    cursor: wait;
+}
+
+.toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Centers the logo and description in the remaining popup space. */
+.brand {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+h1 {
+    margin: 0;
+    font-size: 25px;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: linear-gradient(
+        90deg,
+        var(--accent) 0%,
+        var(--accent) 36%,
+        var(--foreground) 66%,
+        var(--foreground) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    max-width: 235px;
+    margin: 12px 0 0;
+    color: var(--foreground);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Displays the latest lowest-scoring URLs below the extension description. */
+.top-results {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--foreground);
+}
+
+.top-results h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.top-results p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.top-results-list {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 12px;
+}
+
+.top-results-list li {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.top-results-list a {
+    min-width: 0;
+    padding: 5px 8px;
+    border: 1px solid #2f6527;
+    border-radius: 6px;
+    background: #10220e;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.top-results-list a:hover,
+.top-results-list a:focus-visible {
+    border-color: var(--accent);
+    background: #18351a;
+    color: #8cff75;
+}
+
+.top-results-list a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.result-score {
+    white-space: nowrap;
+}
+
+/* Hides live setting updates visually while keeping them accessible. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle-thumb {
+        transition: none;
+    }
+}
