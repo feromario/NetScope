@@ -5,8 +5,7 @@ import java.util.Objects;
 // Uses a manually implemented min-heap to find the lowest-scoring URL results.
 public final class HeapSort {
     // This class only provides sorting operations, so it does not need instances.
-    private HeapSort() {
-    }
+    private HeapSort() {}
 
     // Returns up to limit lowest-scoring results without changing the input list.
     public static List<ScoredUrl> getLowestScoringUrls(List<ScoredUrl> results, int limit) {
