@@ -25,7 +25,7 @@ public class UrlQueueServer {
         "alert", "expired", "overdue", "limited", "billing",
         "invoice", "payment", "refund", "delivery", "tracking",
         "support", "free", "bonus", "claim", "download",
-        "install", "update", "upgrade", "activate", "register" 
+        "install", "insure", "upgrade", "activate", "register" 
     };
     private static final int[] KEYWORD_POINTS = {  
         2, 2, 4, 3, 2,
