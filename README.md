@@ -1,3 +1,5 @@
+<img width="1217" height="1056" alt="netsp(1)" src="https://github.com/user-attachments/assets/ad1ee3af-eec4-4744-ad87-9e72a1c3fd25" />
+
 # NetScope
 
 NetScope is a Chrome extension that analyzes the first ten Google search results and highlights potentially suspicious links. It combines a Manifest V3 browser extension with a local Java HTTP server that evaluates each URL and returns a risk score from 0 to 20.
